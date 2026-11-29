@@ -14,7 +14,7 @@ test.beforeEach(async ({page})=>{
     await lp.launchURL(url)
 })
 
-test.describe.configure({mode:'serial', timeout: 10000, retries: 1})
+test.describe.configure({mode:'serial', retries: 1})
 
 test.describe("Login Page Test", async ()=>{
 
