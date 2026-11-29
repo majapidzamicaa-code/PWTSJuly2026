@@ -3,15 +3,9 @@ import { defineConfig, devices } from '@playwright/test';
  import dotenv from 'dotenv';
  import path from 'path';
 
- const ENV_NAME = process.env.ENV ;
-
-
-if (ENV_NAME) {
-  console.log(`Učitavam ${ENV_NAME}.env`);
-  dotenv.config({ path: path.resolve(__dirname, `${ENV_NAME}.env`) });
-} else {
-  console.log('ENV nije zadat – env fajl se ne učitava');
-}
+const ENV_NAME = process.env.ENV || 'qa';
+console.log(`Učitavam testdata/${ENV_NAME}.env`);
+dotenv.config({ path: path.resolve(__dirname, 'testdata', `${ENV_NAME}.env`) });
 
 export default defineConfig({
   testDir: './tests',

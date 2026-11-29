@@ -24,11 +24,8 @@ export class LoginPage{
         
     }
         //Metgods
-
-        async launchURL(url: string){
-            await this.page.goto(url)
-
-            
+        async launchURL(url: string) {
+            await this.page.goto(url, { waitUntil: 'domcontentloaded' })
         }
 
         async loginIntoApplication(username:string, passsword:string){
