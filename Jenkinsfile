@@ -41,7 +41,7 @@ pipeline {
                 sh 'npx playwright install chromium'
             }
         }
-
+    }
         stage('Run Playwright tests') {
             stage('Run Playwright tests') {
     steps {
