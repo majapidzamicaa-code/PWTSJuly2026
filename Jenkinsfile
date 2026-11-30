@@ -41,25 +41,23 @@ pipeline {
                 sh 'npx playwright install chromium'
             }
         }
-    }
-        stage('Run Playwright tests') {
-            stage('Run Playwright tests') {
-    steps {
-        withEnv(["ENV=${params.TEST_ENV}"]) {
-            script {
-                def testExitCode = sh(
-                    script: 'npm run regressionTest',
-                    returnStatus: true
-                )
 
-                if (testExitCode != 0) {
-                    currentBuild.result = 'FAILURE'
-                    echo "Playwright tests exited with status ${testExitCode}."
+        stage('Run Playwright tests') {
+            steps {
+                withEnv(["ENV=${params.TEST_ENV}"]) {
+                    script {
+                        def testExitCode = sh(
+                            script: 'npm run regressionTest',
+                            returnStatus: true
+                        )
+
+                        if (testExitCode != 0) {
+                            currentBuild.result = 'FAILURE'
+                            echo "Playwright tests exited with status ${testExitCode}."
+                        }
+                    }
                 }
             }
-        }
-    }
-}
         }
     }
 
